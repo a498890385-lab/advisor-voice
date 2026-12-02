@@ -1,0 +1,11 @@
+MOSS-Live uses the following pinned npm dependencies:
+
+@earendil-works/pi-coding-agent 1.5.0
+ws 8.22.1
+
+These dependencies are installed by npm and retain their own licenses and notices.
+Their transitive dependencies likewise retain the licenses included in their packages.
+Node.js is a separately installed runtime.
+
+This package contains no bundled Go runtime or native MOSS client executable.
+First-party SDK, templates and browser example are licensed under MIT; see LICENSE.

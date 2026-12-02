@@ -1,24 +1,17 @@
-# Dependencies
-node_modules/
-mobile-build/node_modules/
+# Dependencies and build outputs are committed on purpose (see README),
+# so the repository doubles as a ready-to-run snapshot.
+# npm's .bin shims are symlinks this filesystem cannot read; they are not needed.
+node_modules/.bin/
+mobile-build/node_modules/.bin/
 
-# Build output
+# Gradle cache only (not a build output)
 mobile-build/android/.gradle/
-mobile-build/android/build/
-mobile-build/android/app/build/
-mobile-build/android/capacitor-cordova-android-plugins/build/
-mobile-build/android/app/src/main/assets/public/
-*.apk
 
 # Local machine files
 mobile-build/android/local.properties
 .idea/
 .DS_Store
 Thumbs.db
-
-# Test screenshots kept locally
-/*.png
-mobile-build/*.png
 
 # Private runtime data (personal memory, generated personas, session token)
 app/data/memory.json
