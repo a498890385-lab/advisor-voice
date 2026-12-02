@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <title>MOSS-Live</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="voice.css" />
+    <link rel="stylesheet" href="client.css" />
+    <link rel="stylesheet" href="personas.css" />
+    <link rel="stylesheet" href="advisor.css" />
+    <link rel="stylesheet" href="memory.css" />
+    <meta name="theme-color" content="#fafbf9" />
+</head>
+
+<body class="voice-ui" data-call="offline">
+
+    <header class="topbar">
+        <div class="brand" aria-label="MOSI">
+            <img class="mosi-logo" src="mosi-logo.png" alt="MOSI" width="145" height="39" />
+        </div>
+        <div class="connection-status" role="status">
+            <span id="conn-dot" class="conn-dot"></span>
+            <span id="status" class="conn-state">准备就绪</span>
+        </div>
+        <div class="topbar-actions">
+            <button id="btn-memory" class="icon-btn" type="button" title="长期记忆" aria-label="长期记忆">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4.5a3 3 0 0 0-3 3v.4A2.6 2.6 0 0 0 7.5 10c0 .9.4 1.6 1 2.1a2.6 2.6 0 0 0 .6 4.2A2.7 2.7 0 0 0 12 19.5z" />
+                    <path d="M12 4.5a3 3 0 0 1 3 3v.4A2.6 2.6 0 0 1 16.5 10c0 .9-.4 1.6-1 2.1a2.6 2.6 0 0 1-.6 4.2A2.7 2.7 0 0 1 12 19.5z" />
+                    <path d="M12 4.5v15" />
+                </svg>
+            </button>
+            <button id="btn-history" class="icon-btn" type="button" title="历史会话" aria-label="历史会话">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" />
+                    <path d="M3.5 4.5V9H8" />
+                    <path d="M12 7.5V12l3.2 2" />
+                </svg>
+            </button>
+            <button id="btn-personas" class="icon-btn" type="button" title="人物设定" aria-label="人物设定">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="3.6" />
+                    <path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6" />
+                </svg>
+            </button>
+            <button id="btn-new-session" class="icon-btn" type="button" title="新建会话" aria-label="新建会话">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v8M8 12h8" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <aside id="task-panel" class="task-panel" aria-label="后台任务" hidden>
+        <h2 id="task-summary">后台任务</h2>
+        <ul id="task-list" aria-live="polite" aria-relevant="additions text"></ul>
+    </aside>
+
+    <main class="stage">
+        <section id="transcript-wrap" class="transcript-wrap" aria-label="对话记录" hidden>
+            <div class="transcript-heading">
+                <span>对话记录</span>
+                <button id="btn-close-transcript" class="icon-btn" type="button" aria-label="收起对话记录" title="收起对话记录">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+            </div>
+            <p id="transcript-empty" class="transcript-empty">对话开始后，文字会出现在这里。</p>
+            <div id="transcript" class="transcript"></div>
+        </section>
+
+        <section class="orb-zone">
+            <div id="orb" class="orb" data-state="disconnected" data-planet="moss" role="button" tabindex="0" aria-label="展开或收起对话记录" aria-controls="transcript-wrap" aria-expanded="false">
+                <div class="orb-aura" aria-hidden="true"></div>
+                <div class="orb-core" aria-hidden="true">
+                    <canvas id="orb-canvas" class="orb-canvas"></canvas>
+                </div>
+            </div>
+            <div class="mode-switch" role="group" aria-label="工作模式">
+                <button type="button" class="mode-chip" data-mode="talk" aria-pressed="true">对话</button>
+                <button type="button" class="mode-chip" data-mode="listen" aria-pressed="false">旁听</button>
+            </div>
+            <button id="btn-persona-select" class="persona-chip" type="button" title="当前人物，点击切换" aria-label="当前人物，点击切换">
+                <span class="persona-chip-label">人物</span>
+                <span id="persona-chip-name" class="persona-chip-name">未选择</span>
+            </button>
+            <div id="stream-status" class="orb-status" role="status">今天想聊些什么？</div>
+            <div id="live-caption" class="orb-caption" aria-live="polite" aria-atomic="false"></div>
+        </section>
+
+        <div class="dock-wrap">
+            <div class="dock" role="group" aria-label="通话控制">
+                <button id="btn-mute" class="dock-btn dock-circle" type="button" disabled title="关闭麦克风"
+                    aria-label="关闭麦克风"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button>
+                <button id="start" class="dock-start" type="button">开始对话</button>
+                <button id="stop" class="dock-btn dock-circle dock-end" type="button" disabled title="结束对话"
+                    aria-label="结束对话">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <section id="summary-panel" class="summary-panel" hidden aria-label="谈话复盘">
+            <div class="summary-head">
+                <span>谈话复盘</span>
+                <button id="btn-close-summary" class="icon-btn" type="button" title="关闭" aria-label="关闭复盘">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <div id="summary-body" class="summary-body"></div>
+        </section>
+    </main>
+
+    <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+
+
+    <aside role="dialog" aria-modal="true" inert id="drawer-history" class="drawer drawer-right history-drawer" aria-hidden="true" aria-label="历史会话">
+        <div class="drawer-header"><div><div class="drawer-eyebrow">CONVERSATIONS</div><h2>历史会话</h2></div>
+            <button id="btn-close-history" class="icon-btn" type="button" title="关闭历史会话" aria-label="关闭历史会话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+        <p id="history-notice" class="history-notice" hidden></p>
+        <p id="history-empty" class="history-empty">还没有保存的会话。开始对话后，记录会出现在这里。</p>
+        <div class="history-toolbar">
+            <button id="btn-history-export" class="persona-btn" type="button">导出全部</button>
+            <button id="btn-history-delete" class="persona-btn danger" type="button">删除本会话</button>
+        </div>
+        <div class="history-layout"><nav id="history-list" class="history-list" aria-label="已保存会话"></nav>
+            <section id="history-detail" class="history-detail" hidden><h3 id="history-detail-title"></h3><p id="history-detail-date" class="history-date"></p><div id="history-messages"></div></section>
+        </div>
+    </aside>
+
+    <aside role="dialog" aria-modal="true" inert id="drawer-dev" class="drawer drawer-right" aria-hidden="true" aria-label="外观设置">
+        <div class="drawer-header">
+            <div>
+                <div class="drawer-eyebrow">MOSS LIVE</div>
+                <h2>外观设置</h2>
+            </div>
+            <button id="btn-close-dev" class="icon-btn" type="button" aria-label="关闭设置">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <details class="dev-section appearance-settings">
+            <summary>圆球外观 <span>四种流动风格</span></summary>
+<nav id="planet-bar" class="planet-bar" aria-label="圆球外观"></nav>
+        </details>
+
+    </aside>
+
+    <aside role="dialog" aria-modal="true" inert id="drawer-personas" class="drawer drawer-right persona-drawer" aria-hidden="true" aria-label="人物设定">
+        <div class="drawer-header">
+            <div>
+                <div class="drawer-eyebrow">PERSONAS</div>
+                <h2>人物设定</h2>
+            </div>
+            <button id="btn-close-personas" class="icon-btn" type="button" title="关闭人物设定" aria-label="关闭人物设定">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <p class="persona-hint">每个「人物」就是一套思想设定。选中的一套会注入对话，让助手用这个人的框架来思考和建议。</p>
+
+        <div id="persona-list" class="persona-list" role="listbox" aria-label="人物列表"></div>
+        <p id="persona-empty" class="persona-empty">还没有人物。点下面的「新建人物」创建第一个。</p>
+
+        <div class="persona-actions">
+            <button id="persona-add" class="persona-btn" type="button">+ 新建人物</button>
+        </div>
+
+        <section id="persona-form" class="persona-form">
+            <label class="persona-label" for="persona-name"><span>名称</span></label>
+            <input id="persona-name" class="persona-input" type="text" maxlength="60" placeholder="例如：史蒂芬·柯维" />
+
+            <label class="persona-label" for="persona-prompt">
+                <span>思想设定 / 提示词</span>
+                <span id="persona-count" class="persona-counter">0 / 16000</span>
+            </label>
+            <textarea id="persona-prompt" class="persona-textarea"
+                placeholder="写下这个人的思维方式、判断标准、说话习惯……"></textarea>
+
+            <p class="persona-hint">上限 16000 字符（约 8000 汉字）。对话开始时自动注入；对话进行中切换人物会立即生效。</p>
+
+            <div class="persona-actions">
+                <button id="persona-save" class="persona-btn primary" type="button">保存</button>
+                <button id="persona-cancel" class="persona-btn" type="button">还原</button>
+                <button id="persona-delete" class="persona-btn danger" type="button">删除</button>
+            </div>
+
+            <p id="persona-notice" class="persona-notice" hidden></p>
+        </section>
+    </aside>
+
+    <aside id="advisor-panel" class="advisor-panel" aria-label="参谋建议" hidden>
+        <header class="advisor-head">
+            <div>
+                <div class="advisor-eyebrow">ADVISOR</div>
+                <h2>参谋建议</h2>
+            </div>
+            <button id="btn-close-advisor" class="icon-btn" type="button" title="关闭" aria-label="关闭参谋建议">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </header>
+
+        <label class="advisor-switch" for="advisor-toggle">
+            <input type="checkbox" id="advisor-toggle" />
+            <span>旁听模式：助手静音，只在值得时给建议</span>
+        </label>
+
+        <label class="advisor-switch" for="advisor-voice">
+            <input type="checkbox" id="advisor-voice" checked />
+            <span>建议念给你听（本地语音，不吵到别人）</span>
+        </label>
+
+        <p id="advisor-meta" class="advisor-meta">未开启</p>
+
+        <div class="advisor-tools">
+            <button id="advisor-test" class="persona-btn" type="button">试听声音</button>
+        </div>
+
+        <ul id="advisor-list" class="advisor-list" aria-live="polite"></ul>
+        <p id="advisor-empty" class="advisor-empty">开启旁听模式并开始对话后，建议会出现在这里。</p>
+    </aside>
+
+    <aside role="dialog" aria-modal="true" inert id="drawer-memory" class="drawer drawer-right" aria-hidden="true" aria-label="长期记忆">
+        <div class="drawer-header">
+            <div>
+                <div class="drawer-eyebrow">MEMORY</div>
+                <h2>长期记忆</h2>
+            </div>
+            <button id="btn-close-memory" class="icon-btn" type="button" title="关闭长期记忆" aria-label="关闭长期记忆">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <p id="memory-stats" class="memory-stats">0 条事实 · 0 段对话</p>
+        <p class="memory-hint">它从对话里自动记下关于你的事。这里能看到、置顶、删除——记错的东西就在这里清掉。</p>
+
+        <ul id="memory-list" class="memory-list" aria-label="记忆列表"></ul>
+        <p id="memory-empty" class="memory-empty">还没有记忆。开启旁听模式聊一段时间，它会自己记下来。</p>
+
+        <div class="memory-add-row">
+            <textarea id="memory-input" class="memory-input" placeholder="手动记一条，例如：张总在意预算审批，上次卡了两个月"></textarea>
+            <button id="memory-add" class="persona-btn primary" type="button">记住</button>
+        </div>
+        <p id="memory-notice" class="persona-notice" hidden></p>
+
+        <p class="memory-section-title">最近的对话</p>
+        <ul id="memory-sessions" class="memory-sessions"></ul>
+        <p id="memory-sessions-empty" class="memory-empty">还没有对话摘要。</p>
+    </aside>
+
+    <script src="/js/native-bridge.js"></script>
+    <script type="module" src="/js/client-demo.js"></script>
+</body>
+
+</html>

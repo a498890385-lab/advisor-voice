@@ -1,0 +1,45 @@
+{
+  "listen": "127.0.0.1:17860",
+  "moss": {
+    "url": "wss://api.mosi.cn/v1/realtime",
+    "model": "moss-live-1.0",
+    "key_env": "MOSS_API_KEY",
+    "user": "YOUR-STABLE-END-USER-ID",
+    "delegation": "client"
+  },
+  "harness": "pi",
+  "pi": {
+    "workspace": "./workspace",
+    "agent_dir": "./private-pi-state",
+    "provider": "custom",
+    "model": "YOUR-BACKEND-MODEL",
+    "base_url": "https://YOUR-PROVIDER/v1",
+    "api": "openai-completions",
+    "key_env": "CUSTOMER_BACKEND_KEY",
+    "tools": [
+      "read",
+      "grep",
+      "find",
+      "ls"
+    ],
+    "cancel_grace_ms": 1500,
+    "context_window": 32768,
+    "max_tokens": 4096,
+    "thinking": "off",
+    "extensions": [],
+    "skills": [],
+    "prompt_templates": [],
+    "themes": [],
+    "context_files": [],
+    "pass_env": []
+  },
+  "max_concurrency": 1,
+  "max_queue": 8,
+  "execution_timeout_seconds": 600,
+  "disconnect_policy": "cancel",
+  "max_progress_bytes": 600,
+  "max_pending_writes": 256,
+  "max_task_records": 4096,
+  "ack_timeout_ms": 15000,
+  "cancel_grace_ms": 5000
+}

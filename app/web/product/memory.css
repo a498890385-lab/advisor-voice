@@ -1,0 +1,142 @@
+/* Memory drawer */
+
+.memory-stats {
+  margin: 0;
+  font-size: 12.5px;
+  opacity: 0.55;
+}
+
+.memory-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.45;
+}
+
+.memory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 42vh;
+  overflow-y: auto;
+}
+
+.memory-item {
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.memory-item.is-pinned {
+  border-color: rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 1);
+}
+
+.memory-text {
+  margin: 0 0 7px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.memory-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.memory-mini {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.memory-mini:hover {
+  opacity: 1;
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+.memory-mini.danger {
+  color: #b03030;
+}
+
+.memory-add-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 14px;
+}
+
+.memory-input {
+  flex: 1 1 auto;
+  min-height: 62px;
+  resize: vertical;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 9px 11px;
+  outline: none;
+}
+
+.memory-input:focus {
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.memory-sessions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 26vh;
+  overflow-y: auto;
+}
+
+.memory-session {
+  display: flex;
+  gap: 9px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.memory-session-date {
+  flex: none;
+  opacity: 0.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.memory-empty {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  opacity: 0.45;
+}
+
+.memory-empty[hidden] {
+  display: none;
+}
+
+.memory-section-title {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}

@@ -1,0 +1,19 @@
+{
+  "name": "moss-live-browser-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node bin/moss-live-demo.mjs",
+    "doctor": "node bin/moss-live-demo.mjs doctor",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "@mossai/mosslive": "0.1.0",
+    "ws": "8.22.1"
+  },
+  "license": "MIT"
+}

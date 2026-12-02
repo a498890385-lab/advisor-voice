@@ -1,0 +1,16 @@
+{
+  "appId": "com.mosi.advisor",
+  "appName": "顾问助手",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,240 @@
+/* Persona drawer */
+
+.persona-drawer {
+  gap: 18px;
+}
+
+.persona-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 38vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.persona-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.persona-item:hover {
+  border-color: rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+}
+
+.persona-item.active {
+  border-color: rgba(0, 0, 0, 0.42);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06) inset;
+}
+
+.persona-item-name {
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.persona-item-badge {
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e7f2ea;
+  color: #2f6d4f;
+  white-space: nowrap;
+}
+
+.persona-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 7px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.persona-chip:hover {
+  border-color: rgba(0, 0, 0, 0.24);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.persona-chip-label {
+  opacity: 0.45;
+}
+
+.persona-chip-name {
+  font-weight: 600;
+  max-width: 42vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.persona-item-meta {
+  flex: none;
+  font-size: 12px;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.persona-empty {
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.6;
+  margin: 0 0 4px;
+}
+
+.persona-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 16px;
+}
+
+.persona-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.persona-counter {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.persona-counter.over {
+  color: #c0392b;
+  opacity: 1;
+}
+
+.persona-input,
+.persona-textarea {
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: inherit;
+  font: inherit;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+
+.persona-input:focus,
+.persona-textarea:focus {
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.persona-textarea {
+  min-height: 200px;
+  resize: vertical;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.persona-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.persona-btn {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.persona-btn:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.persona-btn.primary {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+.persona-btn.primary:hover {
+  background: #2a2a2a;
+}
+
+.persona-btn.danger {
+  margin-left: auto;
+  color: #c0392b;
+  border-color: rgba(192, 57, 43, 0.28);
+}
+
+.persona-btn.danger:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.persona-notice {
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.045);
+}
+
+.persona-hint {
+  font-size: 12px;
+  line-height: 1.65;
+  opacity: 0.55;
+  margin: 0;
+}
+
+.persona-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.055);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.85;
+}

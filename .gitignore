@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+mobile-build/node_modules/
+
+# Build output
+mobile-build/android/.gradle/
+mobile-build/android/build/
+mobile-build/android/app/build/
+mobile-build/android/capacitor-cordova-android-plugins/build/
+mobile-build/android/app/src/main/assets/public/
+*.apk
+
+# Local machine files
+mobile-build/android/local.properties
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test screenshots kept locally
+/*.png
+mobile-build/*.png
+
+# Private runtime data (personal memory, generated personas, session token)
+app/data/memory.json
+app/data/personas.json
+app/data/session-token.txt

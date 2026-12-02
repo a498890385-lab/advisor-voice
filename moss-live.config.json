@@ -1,0 +1,28 @@
+{
+  "listen": "127.0.0.1:17860",
+  "moss": {
+    "url": "wss://api.mosi.cn/v1/realtime",
+    "model": "moss-live-1.0",
+    "key_env": "MOSS_API_KEY",
+    "user": "local-user-001",
+    "delegation": "none"
+  },
+  "advisor": {
+    "enabled": true,
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "key_env": "DEEPSEEK_API_KEY",
+    "min_interval_seconds": 12,
+    "settle_ms": 1500
+  },
+  "harness": "pi",
+  "max_concurrency": 1,
+  "max_queue": 8,
+  "execution_timeout_seconds": 600,
+  "disconnect_policy": "cancel",
+  "max_progress_bytes": 600,
+  "max_pending_writes": 256,
+  "max_task_records": 4096,
+  "ack_timeout_ms": 15000,
+  "cancel_grace_ms": 5000
+}

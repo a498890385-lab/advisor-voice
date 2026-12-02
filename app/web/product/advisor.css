@@ -1,0 +1,165 @@
+/* Advisor panel */
+
+.advisor-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(360px, 92vw);
+  height: 100dvh;
+  padding: 20px 18px;
+  box-sizing: border-box;
+  background: rgba(250, 251, 249, 0.96);
+  backdrop-filter: blur(18px);
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.advisor-panel[hidden] {
+  display: none;
+}
+
+.advisor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.advisor-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-bottom: 4px;
+}
+
+.advisor-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.advisor-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+}
+
+.advisor-switch input {
+  accent-color: #111;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.advisor-meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.55;
+}
+
+.advisor-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.advisor-panel.is-listening .advisor-meta {
+  opacity: 0.8;
+}
+
+.advisor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.advisor-item {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  animation: advisor-in 0.28s ease both;
+}
+
+@keyframes advisor-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.advisor-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.advisor-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.45;
+}
+
+.advisor-who {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.055);
+  opacity: 0.7;
+}
+
+.advisor-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.advisor-item-error .advisor-text {
+  font-size: 12.5px;
+  color: #b03030;
+}
+
+.advisor-empty {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  opacity: 0.45;
+}
+
+.advisor-empty[hidden] {
+  display: none;
+}
+
+/* topbar button gets a dot when new advice arrived while closed */
+#btn-advisor.has-news::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d94a3d;
+}
+
+#btn-advisor {
+  position: relative;
+}

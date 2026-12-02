@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">顾问助手</string>
+    <string name="title_activity_main">顾问助手</string>
+    <string name="package_name">com.mosi.advisor</string>
+    <string name="custom_url_scheme">com.mosi.advisor</string>
+</resources>
