@@ -33,3 +33,9 @@ Windows 下可运行 `设置API-KEY.bat` 写入用户环境变量；启动方式
 ## 说明
 
 本项目借鉴 MOSS-Live 官方示例（`@mossai/mosslive`，MIT License）构建。
+
+## 交流群
+
+<img src="assets/wechat-group.jpg" alt="顾问助手交流群" width="360">
+
+此群是企业内部群聊，仅企业成员可扫码加入。该二维码在 7 天内（12 月 10 日前）有效。
