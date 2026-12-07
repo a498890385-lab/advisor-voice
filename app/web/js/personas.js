@@ -157,6 +157,7 @@ export function mountPersonaUI({ button } = {}) {
 
       item.addEventListener('click', () => {
         store.setActive(persona.id);
+        editingId = persona.id;
         notify('');
         render();
       });
@@ -165,10 +166,13 @@ export function mountPersonaUI({ button } = {}) {
 
     if (emptyEl) emptyEl.hidden = store.personas.length > 0;
 
-    editingId = current?.id ?? null;
-    nameEl.value = current?.name ?? '';
-    promptEl.value = current?.prompt ?? '';
-    if (deleteButton) deleteButton.disabled = !current;
+    // Show the form for the persona being edited, not necessarily the active one.
+    // This preserves editingId after save(), so new personas stay visible after creation.
+    const editing = store.personas.find(p => p.id === editingId) || current;
+    editingId = editing?.id ?? null;
+    nameEl.value = editing?.name ?? '';
+    promptEl.value = editing?.prompt ?? '';
+    if (deleteButton) deleteButton.disabled = !editing;
     updateCount();
   }
 
